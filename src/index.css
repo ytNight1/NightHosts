@@ -1,0 +1,127 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%; /* Light Gray/White - Light Mode Default */
+    --foreground: 224 71% 4%; /* Dark Blue/Black - Light Mode Default */
+
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%; /* Bright Blue */
+    --primary-foreground: 210 40% 98%; /* White */
+
+    --secondary: 260 60% 55%; /* Purple */
+    --secondary-foreground: 210 40% 98%; /* White */
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 180 90% 45%; /* Cyan */
+    --accent-foreground: 210 40% 98%; /* White */
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 91% 60%; /* Bright Blue */
+
+    --radius: 0.5rem;
+
+    /* Custom NightHosts Palette - Light Mode (can be same as default or adjusted) */
+    --night-dark: 230 30% 10%; /* Used for text or specific elements in light mode if needed */
+    --night-light: 0 0% 100%; /* Main Background for light mode */
+    --cyan-accent: 180 90% 40%; /* Slightly darker cyan for light mode contrast */
+    --purple-accent: 260 70% 55%; /* Slightly darker purple for light mode contrast */
+  }
+
+  .dark {
+    --background: 230 30% 10%; /* Very Dark Blue - Main Background */
+    --foreground: 210 40% 98%; /* Light Gray/White */
+
+    --card: 220 25% 15%; /* Darker Blue for cards */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 25% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 180 90% 45%; /* Cyan as primary in dark mode */
+    --primary-foreground: 230 30% 10%; /* Dark for text on cyan buttons */
+
+    --secondary: 260 70% 60%; /* Purple as secondary */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 20% 25%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 260 70% 60%; /* Purple as accent */
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 30%;
+    --input: 220 20% 30%;
+    --ring: 180 90% 45%; /* Cyan for rings */
+    
+    /* Custom NightHosts Palette - Dark Mode */
+    --night-dark: 230 30% 10%;
+    --night-light: 220 25% 20%; 
+    --cyan-accent: 180 90% 45%; 
+    --purple-accent: 260 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif; /* Example font, consider Google Fonts */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-2xl md:text-3xl; }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-accent to-purple-accent;
+  }
+  
+  .light .gradient-text {
+    @apply from-[hsl(var(--cyan-accent))] to-[hsl(var(--purple-accent))];
+  }
+  .dark .gradient-text {
+    @apply from-[hsl(var(--cyan-accent))] to-[hsl(var(--purple-accent))];
+  }
+}
+
+/* For subtle animated background on specific elements */
+.animated-gradient-bg {
+  background: linear-gradient(270deg, hsl(var(--night-dark)), hsl(var(--primary)), hsl(var(--purple-accent)), hsl(var(--cyan-accent)));
+  background-size: 400% 400%;
+  animation: gradient-flow 20s ease infinite;
+}
+
+.dark .animated-gradient-bg {
+  background: linear-gradient(270deg, hsl(var(--night-dark)/0.9), hsl(var(--primary)/0.7), hsl(var(--purple-accent)/0.9), hsl(var(--cyan-accent)/0.7));
+  background-size: 400% 400%;
+  animation: gradient-flow 20s ease infinite;
+}
+
+.light .animated-gradient-bg {
+  background: linear-gradient(270deg, hsl(var(--night-light)/0.9), hsl(var(--primary)/0.7), hsl(var(--purple-accent)/0.9), hsl(var(--cyan-accent)/0.7));
+  background-size: 400% 400%;
+  animation: gradient-flow 20s ease infinite;
+}
